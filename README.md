@@ -35,13 +35,15 @@ All of the entities are added into an MQTT device. It should look something like
 
 ## TODO
 
-- Add more entities. Not all MQTT topics are integrated yet.
 - There is no support for multiple generators.
 - There is no support for changing the device name.
 - There is no support for adding a root topic prefix.
 
 Ideally, this should be changed to an integration instead of a yaml file. It would allow
 for changing the device name, adding support for multiple generators, etc.
+
+Alternatively, it would be nice if home assistant's mqtt discovery was built in to
+genmon itself.
 
 [genmon]: https://github.com/jgyates/genmon
 [genmqtt]: https://github.com/jgyates/genmon/wiki/1----Software-Overview#genmqttpy-optional

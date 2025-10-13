@@ -8,6 +8,14 @@ mqtt:
         identifiers:
           - "genmon_device"
 
+    - unique_id: "d088be22-27e9-4f53-990f-3684ad7fcc97"
+      state_topic: "generator/Outage/System In Outage"
+      name: Genmon System In Outage
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
     - unique_id: "f565fed6-8a19-49d4-8066-4015c5ca91b1"
       state_topic: "generator/Outage/Utility Voltage"
       name: Genmon Outage Utility Voltage
@@ -19,8 +27,63 @@ mqtt:
         identifiers:
           - "genmon_device"
 
+    - unique_id: "c4f93a58-adf8-4e52-a2cf-0b22ba375a90"
+      state_topic: "generator/Outage/Utility Voltage Minimum"
+      name: Genmon Outage Utility Min Voltage
+      value_template: "{{ value_json.value }}"
+      device_class: "voltage"
+      unit_of_measurement: "V"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "59b6b830-92c9-4c8b-b5bf-e0a5674b4371"
+      state_topic: "generator/Outage/Utility Voltage Maximum"
+      name: Genmon Outage Utility Max Voltage
+      value_template: "{{ value_json.value }}"
+      device_class: "voltage"
+      unit_of_measurement: "V"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "a549f69d-8769-43f5-a746-3fc8629c06a4"
+      state_topic: "generator/Outage/Utility Threshold Voltage"
+      name: Genmon Outage Utility Threshold Voltage
+      value_template: "{{ value_json.value }}"
+      device_class: "voltage"
+      unit_of_measurement: "V"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "d38bcdc5-61e3-435c-a080-e51179b92012"
+      state_topic: "generator/Outage/Utility Pickup Voltage"
+      name: Genmon Outage Utility Pickup Voltage
+      value_template: "{{ value_json.value }}"
+      device_class: "voltage"
+      unit_of_measurement: "V"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "770b0df9-9112-4af5-8272-e812125bd38d"
+      state_topic: "generator/Outage/Startup Delay"
+      name: Genmon Outage Startup Delay
+      value_template: "{{ value_json.value }}"
+      device_class: "duration"
+      unit_of_measurement: "s"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
     - unique_id: "713eb4b9-feec-4425-8c83-84a9f486aae7"
-      name: Genmon Generator Battery Raw
+      name: Genmon Battery Raw
       state_topic: "generator/Status/Engine/Battery Voltage"
       device_class: "voltage"
       unit_of_measurement: "V"
@@ -30,8 +93,19 @@ mqtt:
         identifiers:
           - "genmon_device"
 
+    - unique_id: "90e50614-aa74-41b3-89a2-e1acf6274d58"
+      name: Genmon Battery Current
+      state_topic: "generator/Status/Engine/Battery Charger Current"
+      device_class: "current"
+      unit_of_measurement: "mA"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
     - unique_id: "f3a8aedd-206b-4e5f-baa9-677496ee8d3c"
-      name: Genmon Generator RPM
+      name: Genmon RPM
       unit_of_measurement: "RPM"
       state_topic: "generator/Status/Engine/RPM"
       value_template: "{{ value_json.value }}"
@@ -41,7 +115,7 @@ mqtt:
           - "genmon_device"
 
     - unique_id: "cbdc9c28-5748-4aef-91bc-5b5ec95ed545"
-      name: Genmon Generator Frequency
+      name: Genmon Frequency
       device_class: "frequency"
       unit_of_measurement: "Hz"
       state_topic: "generator/Status/Engine/Frequency"
@@ -52,7 +126,7 @@ mqtt:
           - "genmon_device"
 
     - unique_id: "f5f462db-e16d-4596-9bd3-232b70fa5038"
-      name: Genmon Generator Output Voltage
+      name: Genmon Output Voltage
       device_class: "voltage"
       unit_of_measurement: "V"
       state_topic: "generator/Status/Engine/Output Voltage"
@@ -63,7 +137,7 @@ mqtt:
           - "genmon_device"
 
     - unique_id: "10e1def6-35fd-4922-932a-90f25abb7f29"
-      name: Genmon Generator Output Current
+      name: Genmon Output Current
       device_class: "current"
       unit_of_measurement: "A"
       state_topic: "generator/Status/Engine/Output Current"
@@ -73,56 +147,341 @@ mqtt:
         identifiers:
           - "genmon_device"
 
+    - unique_id: "f7f29c48-60d4-48cf-8ffe-2f02a6df6ac7"
+      name: Genmon Output Current L1
+      device_class: "current"
+      unit_of_measurement: "A"
+      state_topic: "generator/Status/Engine/Current L1"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "15efb254-9579-4386-8133-eb6b449dcae5"
+      name: Genmon Output Current L2
+      device_class: "current"
+      unit_of_measurement: "A"
+      state_topic: "generator/Status/Engine/Current L2"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
     - unique_id: "914a4e97-54a0-41e7-bbeb-a256134e5e35"
-      name: Genmon Generator Output Power
+      name: Genmon Output Power
       device_class: "power"
       unit_of_measurement: "kW"
       state_topic: "generator/Status/Engine/Output Power (Single Phase)"
-      value_template: '{{ value_json.value }}'
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "d7db56cd-dc4c-4f6b-922a-10d81ced6575"
+      name: Genmon Switch State
+      state_topic: "generator/Status/Engine/Switch State"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "b930dc96-8a10-4d94-aeef-ddf4b1833b67"
+      name: Genmon Engine State
+      state_topic: "generator/Status/Engine/Engine State"
       device:
         name: "Genmon"
         identifiers:
           - "genmon_device"
 
     - unique_id: "8cb64471-9123-48f6-b9be-15c01595981e"
-      name: Genmon Generator Last Alarm Log
+      name: Genmon Last Alarm Log
       state_topic: "generator/Status/Last Log Entries/Logs/Alarm Log"
       device:
         name: "Genmon"
         identifiers:
           - "genmon_device"
 
-
-    - unique_id: "bce3182a-a525-47dc-937c-8be4e5afc619"
-      name: Genmon Generator Last Service Log
-      state_topic: "generator/Status/Last Log Entries/Logs/Service Log"
-      device:
-        name: "Genmon"
-        identifiers:
-          - "genmon_device"
-
-
     - unique_id: "bf48e972-0b96-489a-9eee-4f2030017c3f"
-      name: Genmon Generator Last Action
+      name: Genmon Last Action
       state_topic: "generator/Status/Last Log Entries/Logs/Run Log"
       device:
         name: "Genmon"
         identifiers:
           - "genmon_device"
 
+    - unique_id: "10b5df67-f78d-472d-b0e7-aa526aeaeaca"
+      name: Genmon Model
+      state_topic: "generator/Maintenance/Model"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "42072536-23e4-44d2-abad-b1708026280e"
+      name: Genmon Serial Number
+      state_topic: "generator/Maintenance/Generator Serial Number"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "e98eb750-6ad0-405b-8f39-77d1d51f0a4e"
+      name: Genmon Controller Detected
+      state_topic: "generator/Maintenance/Controller Detected"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "87dc3e77-8ad1-4c97-95cd-aad8c58ec331"
+      name: Genmon Nominal RPM
+      state_topic: "generator/Maintenance/Nominal RPM"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
 
     - unique_id: "bf7cbe92-2b1e-48ca-addd-df963697626c"
-      name: Genmon Generator Capacity
+      name: Genmon Capacity
       state_topic: "generator/Maintenance/Rated kW"
       device:
         name: "Genmon"
         identifiers:
           - "genmon_device"
 
+    - unique_id: "84b1204a-4768-4b52-9e8c-42c33a5bd4fa"
+      name: Genmon Nominal Frequency
+      state_topic: "generator/Maintenance/Nominal Frequency"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "17645271-b0c4-48ba-83d5-11981c642b17"
+      name: Genmon Fuel Type
+      state_topic: "generator/Maintenance/Fuel Type"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "6e5ab3ee-ee3b-4b24-8ef1-d1d2b08c8be8"
+      name: Genmon Phase
+      state_topic: "generator/Maintenance/Generator Phase"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "cd7b5e37-7eb5-4679-b827-31e0348be721"
+      state_topic: "generator/Maintenance/Engine Displacement"
+      name: Genmon Engine Displacement
+      value_template: "{{ value_json.value }}"
+      unit_of_measurement: "cc"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "58cb4d3b-4ca7-4a7c-8b3a-edbd03ffabef"
+      state_topic: "generator/Maintenance/Ambient Temperature Sensor"
+      name: Genmon Ambient Temperature Sensor
+      value_template: "{{ value_json.value }}"
+      device_class: "temperature"
+      unit_of_measurement: "°F"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "2ef4eee7-2170-42b3-b555-008921e8dcf5"
+      name: Genmon Controller Calibrate Current 1
+      state_topic: "generator/Maintenance/Controller Settings/Calibrate Current 1"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "b7101ce9-c73c-4b9c-8f2c-817688a19aed"
+      name: Genmon Controller Calibrate Current 2
+      state_topic: "generator/Maintenance/Controller Settings/Calibrate Current 2"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "277e90aa-7baa-4e89-a38c-c9602ab32f33"
+      name: Genmon Controller Calibrate Volts
+      state_topic: "generator/Maintenance/Controller Settings/Calibrate Volts"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "10050da2-624f-41bf-a2be-9a64f6775ec2"
+      name: Genmon Controller Nominal Line Voltage
+      state_topic: "generator/Maintenance/Controller Settings/Nominal Line Voltage"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "429fd993-ea4a-48d9-b75b-1b1d47504aa1"
+      name: Genmon Controller Rated Max Power
+      state_topic: "generator/Maintenance/Controller Settings/Rated Max Power"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "b3ae6bc2-6f00-4563-abc9-3a4fe18b560e"
+      name: Genmon Controller Hours of Protection
+      state_topic: "generator/Maintenance/Controller Settings/Hours of Protection"
+      device_class: "duration"
+      unit_of_measurement: "h"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
 
     - unique_id: "825657b6-c67a-427a-bee9-7b6ea2182628"
-      name: Genmon Generator Exercise Time
+      name: Genmon Exercise Time
       state_topic: "generator/Maintenance/Exercise/Exercise Time"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "91196dee-eb86-42de-bd7a-544a767bf25c"
+      state_topic: "generator/Status/Line/Utility Voltage"
+      name: Genmon Line Utility Voltage
+      value_template: "{{ value_json.value }}"
+      device_class: "voltage"
+      unit_of_measurement: "V"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "3229f7c9-34df-4e47-a2db-9470cc1fc800"
+      state_topic: "generator/Status/Line/Utility Max Voltage"
+      name: Genmon Line Utility Max Voltage
+      value_template: "{{ value_json.value }}"
+      device_class: "voltage"
+      unit_of_measurement: "V"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "bc79a719-9b20-489d-8d0e-280a6de8da26"
+      state_topic: "generator/Status/Line/Utility Min Voltage"
+      name: Genmon Line Utility Min Voltage
+      value_template: "{{ value_json.value }}"
+      device_class: "voltage"
+      unit_of_measurement: "V"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "78eae7c7-aa02-49ee-98ca-1c13eba0d5ca"
+      state_topic: "generator/Status/Line/Utility Threshold Voltage"
+      name: Genmon Line Utility Threshold Voltage
+      value_template: "{{ value_json.value }}"
+      device_class: "voltage"
+      unit_of_measurement: "V"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "59dc6f5e-bf57-49bd-947b-3548d9e52d73"
+      state_topic: "generator/Maintenance/Service/Service A Due"
+      name: Genmon Service A Due
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "338b71e9-068e-4e0c-8db5-7e7968772d36"
+      state_topic: "generator/Maintenance/Service/Service B Due"
+      name: Genmon Service B Due
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "767b5559-785d-46aa-ac79-ba79b7c778d3"
+      state_topic: "generator/Maintenance/Service/Battery Check Due"
+      name: Genmon Service Battery Check Due
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "b162f462-472a-42c0-9fac-f804e438afda"
+      state_topic: "generator/Maintenance/Service/Total Run Hours"
+      name: Genmon Total Run Time
+      device_class: "duration"
+      unit_of_measurement: "h"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "6be87577-942e-46b6-a9f7-4d90fabf3556"
+      state_topic: "generator/Maintenance/Service/Hardware Version"
+      name: Genmon Hardware Version
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "05aec382-bd3e-4c1a-a3e8-026479ce5eb6"
+      state_topic: "generator/Maintenance/Service/Firmware Version"
+      name: Genmon Firmware Version
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "c02c44aa-0c65-40b6-b5a9-de0cff67a294"
+      state_topic: "generator/Maintenance/kW Hours in last 30 days"
+      name: Genmon Energy Used Last 30 Days
+      device_class: "energy"
+      unit_of_measurement: "kWh"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "bbc4a0ba-d4f8-4f5d-a612-c630563e54ef"
+      state_topic: "generator/Maintenance/Fuel Consumption in last 30 days"
+      name: Genmon Fuel Consumption Last 30 Days
+      device_class: "volume"
+      unit_of_measurement: "gal"
+      value_template: "{{ value_json.value }}"
+      device:
+        name: "Genmon"
+        identifiers:
+          - "genmon_device"
+
+    - unique_id: "f7e4a12f-48dd-424a-ba08-9894c9e42328"
+      state_topic: "generator/Maintenance/Run Hours in last 30 days"
+      name: Genmon Run Hours Last 30 Days
+      device_class: "duration"
+      unit_of_measurement: "h"
+      value_template: "{{ value_json.value }}"
       device:
         name: "Genmon"
         identifiers:
