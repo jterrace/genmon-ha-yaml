@@ -83,7 +83,7 @@ mqtt:
           - "genmon_device"
 
     - unique_id: "713eb4b9-feec-4425-8c83-84a9f486aae7"
-      name: Genmon Battery Raw
+      name: Genmon Battery Voltage
       state_topic: "generator/Status/Engine/Battery Voltage"
       device_class: "voltage"
       unit_of_measurement: "V"
